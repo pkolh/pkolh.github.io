@@ -1,0 +1,18 @@
+<%
+// Your name as written in the "authors" field (it gets bolded). If an entry uses "P. Kolhe", add a second replaceAll.
+const me = "Piyush Kolhe";
+const link = (href, label) => href ? `<a class="btn btn-sm btn-outline-primary" href="${href}">${label}</a>` : "";
+let lastYear = null;
+%>
+<% if (items.length === 0) { %><p>Nothing here yet.</p><% } else { %>
+<div class="btn-group pub-toggle" role="group" aria-label="Filter publications"><button class="btn btn-sm btn-outline-secondary active" data-show="all">All</button><button class="btn btn-sm btn-outline-secondary" data-show="published">Published</button><button class="btn btn-sm btn-outline-secondary" data-show="preprint">Preprints</button></div>
+<% } %>
+<% for (const item of items) { const year = new Date(item.date).getFullYear(); %>
+<% if (year !== lastYear) { lastYear = year; %><h2 class="pub-year"><%= year %></h2><% } %>
+<div class="pub" data-status="<%= item.status %>">
+<div class="pub-title"><%= item.title %></div>
+<div class="pub-authors"><%= item.authors.replaceAll(me, `<strong>${me}</strong>`) %></div>
+<div class="pub-venue"><em><%= item.venue %></em> · <span class="status status-<%= item.status %>"><%= item.status %></span></div>
+<div class="pub-links"><%= link(item.doi && "https://doi.org/" + item.doi, "DOI") %><%= link(item.url, "Link") %><%= link(item.pdf, "PDF") %><%= link(item.code, "Code") %><%= link(item.data, "Data") %><%= link(item.slides, "Slides") %><% if (item.bibtex) { %><button class="btn btn-sm btn-outline-secondary copy-bib" data-bib="<%- item.bibtex %>">BibTeX</button><% } %></div>
+</div>
+<% } %>

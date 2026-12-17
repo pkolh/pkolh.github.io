@@ -1,0 +1,27 @@
+---
+title: "Example talk (template)"
+description: "Event name, place"
+date: 2026-12-16
+format: revealjs
+---
+
+## Slides are just Markdown
+
+- Each `##` heading is a new slide
+- Math works: $v = \sqrt{\mu / \rho}$
+- So do images, code and columns
+
+::: notes
+Speaker notes go here (press S during the talk).
+:::
+
+## Second slide
+
+:::: {.columns}
+::: {.column width="50%"}
+Left column
+:::
+::: {.column width="50%"}
+Right column
+:::
+::::

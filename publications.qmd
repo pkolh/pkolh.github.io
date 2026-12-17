@@ -1,0 +1,9 @@
+---
+title: "Publications"
+listing:
+  contents: data/publications.yml
+  template: includes/publications.ejs
+  sort: "date desc"
+  sort-ui: false
+  filter-ui: false
+---

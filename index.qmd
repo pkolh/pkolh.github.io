@@ -1,0 +1,42 @@
+---
+title: "Piyush Kolhe"
+subtitle: "[Subtitle placeholder]"
+image: images/profile.svg
+about:
+  template: trestles
+  image-shape: round
+  # Placeholder links: replace each href "#" with your real URL.
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/pkolh
+    - icon: linkedin
+      text: LinkedIn
+      href: "#"
+    - icon: mortarboard
+      text: Google Scholar
+      href: "#"
+    - icon: person-badge
+      text: ORCID
+      href: "#"
+    - icon: envelope
+      text: Email
+      href: "#"   # or replace with the spam-safe link below
+listing:
+  id: news
+  contents: data/news.yml
+  template: includes/news.ejs
+  sort: "date desc"
+  max-items: 5
+---
+
+[Bio placeholder: a few sentences about who you are and what you work on.]
+
+<!-- Spam-safe email link, if you want it in the text instead of the button above:
+Email: <a class="email" data-u="yourname" data-d="domain.com"></a>
+-->
+
+## News
+
+::: {#news}
+:::

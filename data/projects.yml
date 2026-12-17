@@ -1,0 +1,8 @@
+# One entry per project. "path" is where clicking the card goes; "image" is optional.
+# PLACEHOLDER entries below: replace or delete.
+- title: "Lorem ipsum"
+  description: "Dolor sit amet, consectetur adipiscing elit."
+  path: "#"
+- title: "Dolor sit"
+  description: "Sed do eiusmod tempor incididunt ut labore."
+  path: "#"

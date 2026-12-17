@@ -1,0 +1,9 @@
+---
+title: "Projects & Software"
+listing:
+  contents: ../data/projects.yml
+  type: grid
+  grid-columns: 2
+  fields: [image, title, description]
+  sort: false
+---

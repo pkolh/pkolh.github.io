@@ -1,0 +1,42 @@
+<script>
+// Runs once the whole page (including the footer) has loaded.
+addEventListener("DOMContentLoaded", () => {
+  // Open every link to another website in a new tab.
+  document.querySelectorAll('a[href^="http"]').forEach(a => {
+    if (a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+
+  // Email links are written as <a class="email" data-u="name" data-d="domain.com">
+  // so spam bots scraping the HTML don't see a plain address.
+  document.querySelectorAll("a.email").forEach(a => {
+    const addr = a.dataset.u + "@" + a.dataset.d;
+    a.href = "mailto:" + addr;
+    if (!a.textContent.trim()) a.textContent = addr;
+  });
+
+  // "Copy BibTeX" buttons on the publications page.
+  document.querySelectorAll("button.copy-bib").forEach(b => {
+    b.addEventListener("click", () => {
+      navigator.clipboard.writeText(b.dataset.bib.trim());
+      b.textContent = "Copied!";
+      setTimeout(() => (b.textContent = "BibTeX"), 1500);
+    });
+  });
+
+  // Published / Preprints toggle on the publications page.
+  // Hides papers that don't match, and any year heading left with nothing under it.
+  document.querySelectorAll(".pub-toggle button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".pub-toggle button").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll(".pub").forEach(p => {
+        p.hidden = btn.dataset.show !== "all" && p.dataset.status !== btn.dataset.show;
+      });
+      document.querySelectorAll(".pub-year").forEach(h => {
+        let el = h.nextElementSibling, any = false;
+        while (el && !el.classList.contains("pub-year")) { if (el.classList.contains("pub") && !el.hidden) any = true; el = el.nextElementSibling; }
+        h.hidden = !any;
+      });
+    });
+  });
+});
+</script>

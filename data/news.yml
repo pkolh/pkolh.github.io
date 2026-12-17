@@ -1,0 +1,8 @@
+# One entry per news item; the homepage shows the latest 5. Markdown is allowed in "text".
+# PLACEHOLDER entries below: replace or delete.
+- date: 2026-12-01
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+- date: 2026-10-15
+  text: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+- date: 2026-08-03
+  text: "Ut enim ad minim veniam, quis nostrud exercitation."

@@ -1,0 +1,62 @@
+<script>
+// Open every link to another website in a new tab (Quarto's own option skips navbar and profile links).
+document.querySelectorAll('a[href^="http"]').forEach(a => {
+  if (a.host !== location.host) { a.target = "_blank"; a.rel = "noopener"; }
+});
+
+// Email links are written as <a class="email" data-u="name" data-d="domain.com">
+// so spam bots scraping the HTML don't see a plain address.
+document.querySelectorAll("a.email").forEach(a => {
+  const addr = a.dataset.u + "@" + a.dataset.d;
+  a.href = "mailto:" + addr;
+  if (!a.textContent.trim()) a.textContent = addr;
+});
+
+// "Copy BibTeX" buttons on the publications page.
+document.querySelectorAll("button.copy-bib").forEach(b => {
+  b.addEventListener("click", () => {
+    navigator.clipboard.writeText(b.dataset.bib.trim());
+    b.textContent = "Copied!";
+    setTimeout(() => (b.textContent = "BibTeX"), 1500);
+  });
+});
+
+// Published / Preprints toggle on the publications page.
+// Hides papers that don't match, and any year heading left with nothing under it.
+document.querySelectorAll(".pub-toggle button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pub-toggle button").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".pub").forEach(p => {
+      p.hidden = btn.dataset.show !== "all" && p.dataset.status !== btn.dataset.show;
+    });
+    document.querySelectorAll(".pub-year").forEach(h => {
+      let el = h.nextElementSibling, any = false;
+      while (el && !el.classList.contains("pub-year")) { if (el.classList.contains("pub") && !el.hidden) any = true; el = el.nextElementSibling; }
+      h.hidden = !any;
+    });
+  });
+});
+
+// ---------- Visual effects (all skipped if the visitor prefers reduced motion) ----------
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Frosted navbar gets firmer once you scroll.
+const onScroll = () => document.body.classList.toggle("scrolled", scrollY > 10);
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+
+if (!calm) {
+  // Parallax: background orbs drift at different speeds as you scroll.
+  const orbs = [[".orb-violet", 0.25], [".orb-teal", -0.15], [".orb-amber", 0.4]]
+    .map(([sel, speed]) => [document.querySelector(sel), speed]);
+  addEventListener("scroll", () => requestAnimationFrame(() => {
+    for (const [orb, speed] of orbs) if (orb) orb.style.translate = `0 ${scrollY * speed}px`;
+  }), {passive: true});
+
+  // Content fades up as it scrolls into view.
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); }
+  }), {rootMargin: "0px 0px -8% 0px"});
+  document.querySelectorAll("main.content > section, .pub, .talk, .quarto-post, .quarto-grid-item, ul.news li, h2.pub-year")
+    .forEach((el, i) => { el.classList.add("reveal"); el.style.transitionDelay = `${Math.min(i, 6) * 60}ms`; seen.observe(el); });
+}
+</script>

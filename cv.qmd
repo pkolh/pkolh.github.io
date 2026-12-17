@@ -1,0 +1,18 @@
+---
+title: "CV"
+format:
+  html: default
+  typst:
+    output-file: cv.pdf
+format-links: [typst]
+---
+
+<!-- This one file makes both the web CV and a downloadable PDF (link on the right).
+     Prefer your own PDF instead? Delete the typst lines above, put the file in
+     files/cv/ and link it: [Download CV (PDF)](files/cv/cv.pdf) -->
+
+## Education
+
+## Experience
+
+## Skills

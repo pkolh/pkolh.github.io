@@ -1,0 +1,201 @@
+/*-- scss:defaults --*/
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap");
+
+$font-family-sans-serif: "Inter", system-ui, sans-serif;
+$headings-font-family:   "Newsreader", Georgia, serif;
+$font-family-monospace:  "JetBrains Mono", ui-monospace, monospace;
+$headings-font-weight: 600;
+
+$primary:    $violet;
+$secondary:  $teal;
+$link-color: $teal;
+$navbar-bg:  $body-bg;
+$navbar-fg:  $body-color;
+$navbar-hl:  $teal;
+$footer-bg:  transparent;
+$footer-fg:  $text-muted;
+$border-color: $hairline;
+$code-color: $amber;
+$code-bg: rgba($amber, 0.08);
+
+/*-- scss:rules --*/
+
+// ---------- Background: blurred colour orbs + faint grid + grain ----------
+.aurora {
+  position: fixed; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none;
+}
+@mixin glow($c) { background: radial-gradient(circle closest-side, $c, rgba($c, 0.5) 45%, rgba($c, 0)); }
+.orb {
+  position: absolute; border-radius: 50%;
+  opacity: $orb-opacity;
+  will-change: transform;   // own GPU layer: drift and parallax just move it
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.orb-violet { @include glow($violet); width: 70vmax; height: 70vmax; top: -32vmax; left: -26vmax; }
+.orb-teal   { @include glow($teal);   width: 60vmax; height: 60vmax; top: 22vh; right: -30vmax; animation-delay: -9s; }
+.orb-amber  { @include glow($amber);  width: 42vmax; height: 42vmax; bottom: -26vmax; left: 22vw; opacity: $orb-opacity * 0.6; animation-delay: -17s; }
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(6vmax, 4vmax) scale(1.12); }
+}
+.aurora::before {  // hexagonal grid, fading out towards the bottom
+  content: ""; position: absolute; inset: 0;
+  background: rgba($body-color, 0.07);   // grid line colour
+  mask-image:
+    url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc0OC40OTc0JyBoZWlnaHQ9Jzg0Jz48cGF0aCBkPSdNMjQuMjQ4NyAwTDQ4LjQ5NzQgMTQuMEw0OC40OTc0IDQyLjBMMjQuMjQ4NyA1NkwwIDQyLjBMMCAxNC4wWk0yNC4yNDg3IDU2TDI0LjI0ODcgODQnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzAwMCcgc3Ryb2tlLXdpZHRoPScxJy8+PC9zdmc+"),
+    radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 80%);
+  mask-size: 48.4974px 84px, 100% 100%;
+  mask-repeat: repeat, no-repeat;
+  mask-composite: intersect;
+}
+.aurora::after {   // film grain, stops the gradients banding
+  content: ""; position: absolute; inset: 0; opacity: 0.05;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nLjknIG51bU9jdGF2ZXM9JzMnLz48L2ZpbHRlcj48cmVjdCB3aWR0aD0nMTAwJScgaGVpZ2h0PScxMDAlJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4=");
+}
+
+// ---------- Navbar: frosted glass ----------
+.navbar {
+  background: rgba($body-bg, 0.45) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid transparent;
+  transition: background 0.3s, border-color 0.3s;
+}
+body.scrolled .navbar { background: rgba($body-bg, 0.7) !important; border-bottom-color: $hairline; }
+.navbar-title { font-family: $headings-font-family; font-weight: 600; letter-spacing: 0.01em; }
+.navbar .nav-link { position: relative; }
+.navbar .nav-link.active, .navbar .nav-link:hover { color: $teal !important; }
+.navbar .nav-link.active::after,
+.navbar .nav-link:hover::after {
+  content: ""; position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.15rem; height: 2px;
+  border-radius: 2px; background: $violet;
+}
+
+// ---------- Typography ----------
+h1, h2, h3, .title { letter-spacing: -0.01em; }
+.quarto-title .title { font-size: 2.6rem; }
+main.content > header .title::after,
+#title-block-header:not(.quarto-about-trestles *) .title::after {
+  content: ""; display: block; width: 3.5rem; height: 3px; margin-top: 0.6rem;
+  border-radius: 3px; background: linear-gradient(90deg, $violet, $teal, $amber);
+}
+::selection { background: rgba($violet, 0.45); }
+main.content p a, main.content li a:not(.btn) {
+  text-decoration: none;
+  background: linear-gradient(90deg, $violet, $teal) 0 100% / 100% 1px no-repeat;
+  transition: background-size 0.3s;
+  &:hover { background-size: 100% 2px; }
+}
+code:not(pre code) { background: rgba($amber, 0.08) !important; border: 1px solid rgba($amber, 0.25); border-radius: 5px; padding: 0.1em 0.35em; }
+div.sourceCode, pre, .callout {
+  background: $surface !important; border: 1px solid $hairline; border-radius: 12px;
+}
+
+// ---------- Homepage: photo + links beside bio ----------
+.quarto-about-trestles {
+  .about-entity { position: sticky; top: 6rem; align-self: flex-start; }
+  .about-image {   // static violet→teal→amber ring
+    width: 13rem !important; height: 13rem !important; padding: 6px;
+    border: 3px solid transparent;
+    background:
+      linear-gradient($body-bg, $body-bg) padding-box,
+      conic-gradient($violet, $teal, $amber, $violet) border-box;
+    box-shadow: 0 0 60px -12px rgba($violet, 0.6);
+    margin-bottom: 1.25rem !important;
+  }
+  .title {
+    font-size: 2.4rem;
+    color: if(lightness($body-bg) < 50%, #ffffff, $body-color);   // pure white in dark mode
+  }
+  .subtitle { color: $text-muted; font-size: 1.05rem; }
+  .about-links { gap: 0.5rem; }
+  .about-link {
+    border: 1px solid $hairline !important; border-radius: 999px !important;
+    background: $surface; color: $body-color !important;
+    padding: 0.3rem 0.85rem !important; font-size: 0.85rem;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    &:hover { border-color: $teal !important; box-shadow: 0 0 22px -6px $teal; transform: translateY(-1px); }
+  }
+}
+@media (max-width: 991.98px) {   // phones/tablets: stack photo, links and bio
+  .quarto-about-trestles .about-entity { position: static; height: auto !important; margin-bottom: 2rem; }
+  .quarto-about-trestles .about-links { flex-direction: row !important; flex-wrap: wrap; justify-content: center; }
+  .quarto-about-trestles .about-link { width: auto !important; }
+}
+
+// News list
+ul.news { list-style: none; padding: 0; }
+ul.news li { display: flex; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid $hairline; }
+.news-date {
+  flex: none; min-width: 5.5rem; padding-top: 0.2rem;
+  font-family: $font-family-monospace; font-size: 0.8rem; color: $amber;
+}
+
+// ---------- Glass cards: publications, talks, posts, projects ----------
+.pub, .talk, .quarto-post, .quarto-grid-item.card {
+  position: relative; overflow: hidden;
+  background: $surface;
+  border: 1px solid $hairline !important;
+  border-radius: 16px;
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 1rem;
+  transition: transform 0.35s cubic-bezier(.2,.7,.2,1), border-color 0.35s, box-shadow 0.35s;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: rgba($violet, 0.55) !important;
+    box-shadow: 0 18px 50px -20px rgba($violet, 0.55);
+  }
+}
+.quarto-grid-item.card { padding: 0; overflow: hidden; }
+.pub-title, .talk-title { font-family: $headings-font-family; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.25rem; }
+.pub-authors { font-size: 0.95rem; }
+.pub-venue, .talk-meta { color: $text-muted; font-size: 0.9rem; margin-bottom: 0.6rem; }
+.pub-links, .talk-files { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+h2.pub-year {
+  font-family: $font-family-monospace; font-size: 0.95rem; letter-spacing: 0.15em;
+  color: $text-muted; border: none; margin-top: 2rem;
+}
+.status {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.15rem 0.5rem; border-radius: 999px; vertical-align: 1px;
+}
+.status-preprint  { color: $amber; border: 1px solid rgba($amber, 0.5); background: rgba($amber, 0.08); }
+.status-published { color: $teal;  border: 1px solid rgba($teal, 0.5);  background: rgba($teal, 0.08); }
+
+// Tags on blog posts / listings
+.listing-category, .quarto-category {
+  border: 1px solid rgba($violet, 0.45) !important; border-radius: 999px !important;
+  background: rgba($violet, 0.08); color: $body-color !important; opacity: 1 !important;
+  text-transform: none !important; font-size: 0.75rem !important; padding: 0.1rem 0.6rem !important;
+}
+
+// ---------- Buttons ----------
+.btn { border-radius: 999px; font-weight: 500; }
+.btn-outline-primary {
+  --bs-btn-color: #{$teal}; --bs-btn-border-color: #{rgba($teal, 0.45)};
+  --bs-btn-hover-color: #{$body-bg}; --bs-btn-hover-border-color: transparent;
+  --bs-btn-hover-bg: #{$teal};
+  &:hover { background: linear-gradient(110deg, $violet, $teal); box-shadow: 0 6px 24px -8px rgba($violet, 0.8); }
+}
+.btn-outline-secondary {
+  --bs-btn-color: #{$text-muted}; --bs-btn-border-color: #{$hairline};
+  --bs-btn-hover-color: #{$body-color}; --bs-btn-hover-bg: #{$surface}; --bs-btn-hover-border-color: #{$violet};
+}
+.pub-toggle { margin-bottom: 0.5rem; }
+.pub-toggle .btn.active { background: $violet; border-color: $violet; color: #fff; box-shadow: 0 0 24px -6px $violet; }
+
+// ---------- Footer ----------
+.nav-footer { border-top: 1px solid $hairline; }
+
+// ---------- Scroll reveal (only applied when JS runs) ----------
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+// ---------- Scrollbar ----------
+* { scrollbar-width: thin; scrollbar-color: rgba($violet, 0.5) transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

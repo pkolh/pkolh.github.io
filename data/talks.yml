@@ -1,0 +1,21 @@
+# One entry per talk. Required: title, event, date. Optional: location, kind, files.
+# "files" is a list of links shown as buttons; leave it out entirely if the talk has none.
+#   - Uploaded file: put it in files/talks/ and use  path: /files/talks/name.pdf
+#   - Slides written in Quarto: copy talks/slides/_example-talk.qmd to talks/slides/name.qmd
+#     (no leading _) and use  path: /talks/slides/name.html
+#   - Anything external (video, poster on Zenodo, ...): use the full URL
+# PLACEHOLDER entries below: replace or delete.
+- title: "Lorem ipsum dolor sit amet"
+  event: "Consectetur Conference"
+  location: "Adipiscing"
+  date: 2026-11-10
+  kind: "Contributed talk"
+  files:
+    - label: Slides
+      path: "#"
+    - label: Video
+      path: "#"
+- title: "Sed do eiusmod tempor"
+  event: "Incididunt Seminar"
+  date: 2026-05-22
+  kind: "Poster"

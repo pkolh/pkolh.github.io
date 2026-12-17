@@ -1,0 +1,42 @@
+project:
+  type: website
+
+# Code in posts runs once on your machine; results are saved in _freeze/
+# so the GitHub build never needs Python.
+execute:
+  freeze: auto
+
+website:
+  title: "Piyush Kolhe"
+  site-url: "https://pkolh.github.io"
+  favicon: images/favicon.svg
+  search: true
+  open-graph: true
+  twitter-card: true
+  page-navigation: false
+  navbar:
+    left:
+      - text: Home
+        href: index.qmd
+      - publications.qmd
+      - talks/index.qmd
+      - projects/index.qmd
+      - cv.qmd
+      - text: Misc
+        href: misc/index.qmd
+      # New page? Add a line here, e.g.  - teaching.qmd
+    right:
+      - icon: github
+        href: https://github.com/pkolh
+        aria-label: GitHub
+  page-footer:
+    center: "© 2026 Piyush Kolhe · Built with [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:              # dark is listed first, so it is the default
+      dark: [styles/site.scss, styles/dark.scss]
+      light: [styles/site.scss, styles/light.scss]
+    toc: false
+    include-in-header: includes/head.html
+    include-after-body: includes/after-body.html

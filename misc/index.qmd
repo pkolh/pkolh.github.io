@@ -1,0 +1,11 @@
+---
+title: "Misc"
+listing:
+  contents: posts
+  type: default
+  sort: "date desc"
+  categories: true
+  fields: [date, title, description, categories, reading-time]
+  # RSS feed toggle: change false to true to publish misc/index.xml
+  feed: false
+---

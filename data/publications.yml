@@ -1,0 +1,31 @@
+# One entry per paper. Required: title, authors, venue, date, status.
+# status: preprint | published   (drives the All / Published / Preprints toggle)
+# Optional links (button only appears if filled): doi, url, pdf, code, data, slides, bibtex.
+#
+# - title: "Paper title"
+#   authors: "P. Kolhe, A. Coauthor"
+#   venue: "Journal or server name"
+#   date: 2026-01-01
+#   status: preprint
+#   url: https://...
+#   bibtex: |
+#     @article{...}
+
+- title: "SW1D: A Python package for seismic surface wave solutions in 1-D elastic media"
+  authors: "Piyush Kolhe, Arjun Datta, Shijil Umer, Bivas Das"
+  venue: "arXiv:2610.02194 [physics.geo-ph] · submitted to Seismica"
+  date: 2026-10-01
+  status: preprint
+  doi: 10.48550/arXiv.2610.02194
+  url: https://arxiv.org/abs/2610.02194
+  pdf: https://arxiv.org/pdf/2610.02194
+  bibtex: |
+    @misc{kolhe2026sw1dpythonpackageseismic,
+          title={SW1D: A Python package for seismic surface wave solutions in 1-D elastic media},
+          author={Piyush Kolhe and Arjun Datta and Shijil Umer and Bivas Das},
+          year={2026},
+          eprint={2610.02194},
+          archivePrefix={arXiv},
+          primaryClass={physics.geo-ph},
+          url={https://arxiv.org/abs/2610.02194},
+    }

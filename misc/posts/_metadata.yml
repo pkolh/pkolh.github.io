@@ -1,0 +1,9 @@
+# Settings applied to every post in this folder.
+toc: true
+date-format: long
+date-modified: last-modified   # shows "Modified" date when you edit a post
+
+# Comments (giscus, stored in GitHub Discussions). Off until set up — see README.
+# comments:
+#   giscus:
+#     repo: pkolh/pkolh.github.io

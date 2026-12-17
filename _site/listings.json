@@ -1,0 +1,26 @@
+[
+  {
+    "listing": "/projects/index.html",
+    "items": []
+  },
+  {
+    "listing": "/misc/index.html",
+    "items": [
+      "/misc/posts/2026-12-05-lorem-ipsum/index.html",
+      "/misc/posts/2026-10-20-sed-ut-perspiciatis/index.html",
+      "/misc/posts/2026-07-14-neque-porro/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": []
+  },
+  {
+    "listing": "/publications.html",
+    "items": []
+  },
+  {
+    "listing": "/talks/index.html",
+    "items": []
+  }
+]
