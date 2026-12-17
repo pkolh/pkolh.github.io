@@ -1,8 +1,17 @@
-# One entry per project. "path" is where clicking the card goes; "image" is optional.
-# PLACEHOLDER entries below: replace or delete.
-- title: "Lorem ipsum"
-  description: "Dolor sit amet, consectetur adipiscing elit."
-  path: "#"
-- title: "Dolor sit"
-  description: "Sed do eiusmod tempor incididunt ut labore."
-  path: "#"
+# One entry per project. "path" is where clicking the card goes (always give one: a project
+# page, a repo, or a CV section as below); "image" is optional.
+- title: "SW1D"
+  description: "Open-source Python package for Love and Rayleigh wave solutions and synthetic seismograms in 1-D layered elastic media."
+  path: https://github.com/pkolh/SW1D
+- title: "Topologically modified polymers in confinement"
+  path: /cv.html#research-experience
+  description: "Coarse-grained models that replace polymer loops with parametrised soft spheres, with a GPU molecular dynamics code written in Julia and CUDA. With Prof. Apratim Chatterji, IISER Pune (Aug 2026 – present)."
+- title: "Magneto-optics of monolayer TMDCs"
+  path: /cv.html#research-experience
+  description: "Exciton and trion relaxation dynamics in hBN-encapsulated monolayer WS₂ from time-resolved photoluminescence. With Prof. Ashish Arora, IISER Pune (Jan – Aug 2026)."
+- title: "Seismic surface wave theory and numerical modelling"
+  path: /cv.html#research-experience
+  description: "Synthetic seismograms by normal-mode summation for layered media; led to SW1D. With Prof. Arjun Datta, IISER Pune (Jun – Dec 2025)."
+- title: "Monte Carlo simulation in experimental particle physics"
+  path: /cv.html#research-experience
+  description: "Simulated and reconstructed collision events with Pythia8 and Delphes; maximum-likelihood fits in RooFit. With Prof. Sourabh Dube, IISER Pune (Jun – Aug 2024)."

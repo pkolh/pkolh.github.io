@@ -1,12 +1,19 @@
 project:
   type: website
+  render:                   # build every page except the notes file below
+    - "*.qmd"
+    - "*.md"
+    - "!Claude_README.md"
 
 # Code in posts runs once on your machine; results are saved in _freeze/
 # so the GitHub build never needs Python.
 execute:
   freeze: auto
 
+# Show / hide: whole pages via "drafts" below; the homepage News section via "show" in index.qmd.
 website:
+  drafts:                   # pages hidden from the site and navbar; delete a line to show it again
+    - projects/index.qmd
   title: "Piyush Kolhe"
   site-url: "https://pkolh.github.io"
   favicon: images/favicon.svg

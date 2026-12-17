@@ -1,7 +1,10 @@
+<% if (templateParams && templateParams.show) { %>
+<h2 id="news-heading">News</h2>
 <% if (items.length === 0) { %><p class="text-muted">Nothing here yet.</p><% } else { %>
 <ul class="news">
 <% for (const item of items) { %>
-  <li><span class="news-date"><%= new Date(item.date).toLocaleDateString("en-GB", {month: "short", year: "numeric"}) %></span> <%= item.text %></li>
+  <li><span class="news-date"><%= new Date(item.date).toLocaleDateString("en-GB", {month: "short", year: "numeric"}) %></span><span><%= item.text %></span></li>
 <% } %>
 </ul>
+<% } %>
 <% } %>

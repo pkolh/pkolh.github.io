@@ -3,16 +3,101 @@ title: "CV"
 format:
   html: default
   typst:
+    title: "Piyush Kolhe: CV"
     output-file: cv.pdf
-format-links: [typst]
+format-links: false
 ---
 
-<!-- This one file makes both the web CV and a downloadable PDF (link on the right).
+<!-- This one file makes both the web CV and the downloadable cv.pdf (link just below).
      Prefer your own PDF instead? Delete the typst lines above, put the file in
      files/cv/ and link it: [Download CV (PDF)](files/cv/cv.pdf) -->
 
+::: {.content-visible when-format="html"}
+[<i class="bi bi-file-earmark-pdf"></i> Download PDF](cv.pdf){.btn .btn-sm .btn-outline-primary}
+:::
+
+## Research interests
+
+I am interested in exploring the physics of life: soft condensed matter and statistical physics. I am currently working on coarse-grained molecular simulation of topologically modified polymers.
+
 ## Education
 
-## Experience
+**Indian Institute of Science Education and Research (IISER), Pune** · Aug 2023 – May 2028 (expected)\
+BS-MS Dual Degree, Major in Physics, Minor in Data Science · CGPA 9.4/10.0
 
-## Skills
+**Victorious Kidss Educares, Pune** · 2020, 2022\
+IB Diploma Programme (41/45); IB Middle Years Programme (55/56)
+
+## Preprints
+
+1. **P. V. Kolhe**, A. Datta, S. Umer, B. Das. *SW1D: a Python package for seismic surface wave solutions in 1-D elastic media.* arXiv:2610.02194 (2026). [[Preprint]](https://arxiv.org/abs/2610.02194) [[Code]](https://github.com/pkolh/SW1D)
+
+## Research experience
+
+**Topologically Modified Polymers in Confinement** · Aug 2026 – present\
+*Prof. Apratim Chatterji, IISER Pune*
+
+- Investigating coarse-grained models of topologically modified polymers by replacing loops with parametrised soft spheres.
+- As part of the training, developed a GPU-accelerated molecular dynamics code from scratch in Julia and CUDA for coarse-grained bead-spring polymers with WCA excluded-volume interactions.
+
+**Magneto-Optics of Monolayer TMDCs: Quasiparticle Dynamics** · Jan 2026 – Aug 2026\
+*Prof. Ashish Arora, IISER Pune*
+
+- Analysed temperature-dependent time-resolved photoluminescence of hBN-encapsulated monolayer WS~2~ to extract exciton and trion relaxation dynamics.
+- Built the Python decay-kinetics fitting pipeline, implementing exciton and trion recombination models from the primary literature.
+- Worked on the software for a confocal laser-scanning setup and its electronics, and implemented its calibration procedure.
+
+**Seismic Surface Wave Theory and Numerical Modelling** · Jun 2025 – Dec 2025\
+*Prof. Arjun Datta, IISER Pune*
+
+- Developed `SW1D` (first author), an open-source Python package for Love and Rayleigh wave solutions and synthetic seismograms in 1-D layered elastic media, released with an arXiv preprint.
+- Computed synthetic seismograms by normal-mode summation, convolving surface-wave Green's functions with a moment-tensor source and inverse Fourier transforming to three-component time series.
+
+**Monte Carlo Simulation in Experimental Particle Physics** · Jun 2024 – Aug 2024\
+*Prof. Sourabh Dube, IISER Pune*
+
+- Generated and reconstructed simulated collision events with Pythia8 and Delphes, tuning generator and detector configurations to isolate target signal processes.
+- Fitted signal and background distributions by maximum likelihood in RooFit (CERN ROOT).
+
+## Talks & posters
+
+- *Quasiparticle Dynamics in Monolayer TMDCs*. Talk, Lagrangians to Lasers (Physics Journal Club), IISER Pune, 10 Sep 2026. [[Talk page]](https://lagrangians2lasers.github.io/2026-09-10-piyush-kolhe/)
+- *Computation of Synthetic Seismograms using Surface Waves in a 1D Medium*. Poster, Semester Project Presentations, Lecture Hall Complex, IISER Pune, 20 Nov 2025. [[Poster]](https://drive.google.com/file/d/1NiYin4g6-tGM5852ou4hY4RMvU1qoUaB/view)
+
+## Relevant coursework
+
+**Statistical & condensed matter physics:** Statistical Mechanics I, Condensed Matter Physics I, Thermal & Statistical Physics, Thermodynamics, Non-linear Dynamics\*
+
+**Core physics:** Classical Mechanics, Electrodynamics I, Quantum Mechanics I & II, Optics, Mathematical Methods for Physics I & II
+
+**Data science & computation:** Mathematical and Statistical Optimization, Signal Processing, Data Analysis, Probability, Statistical Inference\*, Deep Learning\*, Linear Algebra (basic and advanced)
+
+\* In progress (Aug 2026 semester).
+
+## Technical skills
+
+**Molecular dynamics simulation:** molecular dynamics and Monte Carlo (Julia/CUDA code; bead-spring, WCA), LAMMPS, coarse-graining and effective-potential methods
+
+**Numerical & statistical methods:** propagator-matrix and normal-mode methods, numerical integration of ODE systems, Fourier and spectral analysis, maximum-likelihood fitting (RooFit, SciPy), benchmarking against reference implementations
+
+**Programming:** Python (NumPy, SciPy, Matplotlib), Julia, CUDA, C++, Fortran, R, Bash
+
+**Tools:** ROOT, MATLAB, Mathematica, Origin, Gnuplot, Git, LaTeX, Adobe Illustrator, Linux (Arch, Debian, Fedora)
+
+## Awards, scholarships & achievements
+
+- IISER Pune IDeaS Tuition Fee Waiver Scholarship (2023–24 and 2024–25)
+- C.N.R. Rao Education Foundation Award for Academic Excellence (2023)
+- IISER Aptitude Test 2023: All India Rank 130 (of 34,751 candidates)
+- JEE Advanced 2023: All India Rank 1148 (of 180,372 candidates)
+
+## Leadership & outreach
+
+- **DISHA, IISER Pune** (social outreach), Aug 2023 – present. Programme Coordinator, now General Coordinator: designed the curriculum and led weekly maths and English sessions for Grade 7–8 students from government-aided underprivileged schools; now managing operations and budget, and introducing a new programme.
+- **Mimamsa, IISER Pune** (nationwide science exam), Aug 2023 – Aug 2026. Built the website and registration portal (HTML/CSS, PHP, MySQL) for 2025 and oversaw the technical side of the main event; set the Physics papers for 2024 and 2026.
+
+## Additional information
+
+**Languages:** English (fluent), Hindi (fluent), Marathi (native), French (novice)
+
+**Interests:** origami, culinary arts, lawn tennis, guitar (bass, electric, acoustic)

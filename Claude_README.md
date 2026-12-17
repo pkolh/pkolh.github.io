@@ -26,6 +26,9 @@ Publish: commit and `git push`. GitHub Actions builds and deploys the site.
 
 ## Toggles
 
+- **News section (homepage):** in `index.qmd`, set `show: true` (or `false` to hide it).
+- **Hide a whole page** (e.g. Projects & Software): list it under `drafts:` in `_quarto.yml`.
+  It disappears from the navbar, search and the live site. Delete the line to bring it back.
 - **RSS feed:** in `misc/index.qmd`, set `feed: true`.
 - **Comments (giscus):** in the GitHub repo, enable Discussions (Settings → General) and install
   the giscus app (https://github.com/apps/giscus). Then uncomment the `comments:` block in

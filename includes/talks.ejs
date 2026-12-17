@@ -2,7 +2,7 @@
 <% for (const item of items) { %>
 <div class="talk">
 <div class="talk-title"><%- item.title %></div>
-<div class="talk-meta"><%- [item.kind, item.event, item.location].filter(Boolean).join(" · ") %> · <%- new Date(item.date).toLocaleDateString("en-GB", {day: "numeric", month: "short", year: "numeric"}) %></div>
+<div class="talk-meta"><%- [item.kind, item.event, item.location].filter(Boolean).join(" · ") %> · <%- new Date(item.date).toLocaleDateString("en-GB", item["month-only"] ? {month: "short", year: "numeric"} : {day: "numeric", month: "short", year: "numeric"}) %></div>
 <% if (item.files && item.files.length) { %><div class="talk-files"><% for (const f of item.files) { %><a class="btn btn-sm btn-outline-primary" href="<%- f.path %>"><%- f.label %></a><% } %></div><% } %>
 </div>
 <% } %>

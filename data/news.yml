@@ -1,8 +1,9 @@
 # One entry per news item; the homepage shows the latest 5. Markdown is allowed in "text".
-# PLACEHOLDER entries below: replace or delete.
-- date: 2026-12-01
-  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
-- date: 2026-10-15
-  text: "Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
-- date: 2026-08-03
-  text: "Ut enim ad minim veniam, quis nostrud exercitation."
+- date: 2026-10-01
+  text: "Preprint out: [SW1D, a Python package for seismic surface waves in 1-D elastic media](https://arxiv.org/abs/2610.02194), submitted to *Seismica*."
+- date: 2026-09-10
+  text: "[Talk on quasiparticle dynamics in monolayer TMDCs](https://lagrangians2lasers.github.io/2026-09-10-piyush-kolhe/) at the Lagrangians to Lasers journal club, IISER Pune."
+- date: 2026-08-01
+  text: "Started working on topologically modified polymers in confinement with Prof. Apratim Chatterji."
+- date: 2025-11-20
+  text: "Poster on synthetic seismograms from surface waves at the semester project presentations, IISER Pune."

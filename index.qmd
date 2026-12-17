@@ -5,14 +5,14 @@ image: images/profile.svg
 about:
   template: trestles
   image-shape: round
-  # Placeholder links: replace each href "#" with your real URL.
+  # Google Scholar and ORCID are still placeholders: replace "#" with your URL (or delete them).
   links:
     - icon: github
       text: GitHub
       href: https://github.com/pkolh
     - icon: linkedin
       text: LinkedIn
-      href: "#"
+      href: https://www.linkedin.com/in/piyush-kolhe-994456308
     - icon: mortarboard
       text: Google Scholar
       href: "#"
@@ -21,13 +21,15 @@ about:
       href: "#"
     - icon: envelope
       text: Email
-      href: "#"   # or replace with the spam-safe link below
+      href: mailto:piyush.vinitkolhe@students.iiserpune.ac.in
 listing:
   id: news
   contents: data/news.yml
   template: includes/news.ejs
   sort: "date desc"
   max-items: 5
+  template-params:
+    show: false             # News section on the homepage: true = shown, false = hidden
 ---
 
 [Bio placeholder]
@@ -35,8 +37,6 @@ listing:
 <!-- Spam-safe email link, if you want it in the text instead of the button above:
 Email: <a class="email" data-u="yourname" data-d="domain.com"></a>
 -->
-
-## News
 
 ::: {#news}
 :::

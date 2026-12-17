@@ -19,6 +19,7 @@
   doi: 10.48550/arXiv.2610.02194
   url: https://arxiv.org/abs/2610.02194
   pdf: https://arxiv.org/pdf/2610.02194
+  code: https://github.com/pkolh/SW1D
   bibtex: |
     @misc{kolhe2026sw1dpythonpackageseismic,
           title={SW1D: A Python package for seismic surface wave solutions in 1-D elastic media},
