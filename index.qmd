@@ -30,7 +30,7 @@ listing:
   max-items: 5
 ---
 
-[Bio placeholder: a few sentences about who you are and what you work on.]
+[Bio placeholder]
 
 <!-- Spam-safe email link, if you want it in the text instead of the button above:
 Email: <a class="email" data-u="yourname" data-d="domain.com"></a>
